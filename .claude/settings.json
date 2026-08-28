@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/shellcheck-edited.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/check-readme-links.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'git -C \"$(git rev-parse --show-toplevel 2>/dev/null)\" log -1 --pretty=%B 2>/dev/null | grep -q \"signed-off-by\" || echo \"REMINDER: Last commit is missing the signed-off-by line. See CLAUDE.md for the git hook to add it automatically.\"'"
+          }
+        ]
+      }
+    ]
+  }
+}
